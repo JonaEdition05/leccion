@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Reserva de Hotel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #formulario="ngForm" (ngSubmit)="onSubmit(formulario)">
+
+    <ion-list-header>
+      <ion-label>Estado del formulario: {{ formulario.valid ? 'Válido' : 'Inválido' }}</ion-label>
+    </ion-list-header>
+
+    <ion-item>
+      <ion-label position="stacked">Nombre del cliente:</ion-label>
+      <ion-input type="text" placeholder="Ej. Juan Pérez" name="nombreCliente"
+        [(ngModel)]="reserva.nombreCliente" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Fecha de ingreso:</ion-label>
+      <ion-input type="date" name="fechaIngreso" [min]="minDate"
+        [(ngModel)]="reserva.fechaIngreso" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Número de noches:</ion-label>
+      <ion-input type="number" name="numeroNoches" min="1" placeholder="Ej. 2"
+        [(ngModel)]="reserva.numeroNoches" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Número de habitación:</ion-label>
+      <ion-input type="text" name="numeroHabitacion" placeholder="Ej. 101"
+        pattern="^[0-9]{3}$" maxlength="3"
+        [(ngModel)]="reserva.numeroHabitacion" required></ion-input>
+    </ion-item>
+
+    <ion-button [disabled]="formulario.invalid" type="submit" expand="block" class="ion-margin-top">
+      Reservar
+    </ion-button>
+
+  </form>
+
+</ion-content>
